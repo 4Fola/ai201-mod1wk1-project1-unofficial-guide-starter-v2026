@@ -1,5 +1,9 @@
 # API keys — never commit these
 .env
+.env.example
+
+# Screenshots — not needed for grading
+.jpg
 
 # Python
 __pycache__/
