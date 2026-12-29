@@ -105,84 +105,43 @@ improve retrieval quality.
 The following five examples illustrate the structure of the
 chunks produced by `split_documents()`.
 
-### Chunk 1
+======================================================================
+Chunk 1  |  source: guide_accessibility.md#0  |  produced by: chunker.py::split_documents
+======================================================================
+# Getting around the region with limited mobility
+An honest assessment rather than a promotional one. Some of these places are
+difficult and it is better to know in advance.
 
-**Source:** `guide_marchwood.md`
-
-**Produced by:** `chunker.py::split_documents`
-
-```text
-# Marchwood
-## Getting there
-Every railway line in the region meets here, which is the city's
-defining feature. Trains to Brightwater run every 40 minutes until
-11pm. The airport is 20 minutes out by a dedicated bus that runs
-every 15 minutes and costs more than the equivalent taxi shared
-between three people.
-```
-
-### Chunk 2
-
-**Source:** `guide_corry_vale.md`
-
-**Produced by:** `chunker.py::split_documents`
-
-```text
+======================================================================
+Chunk 2  |  source: guide_corry_vale.md#5  |  produced by: chunker.py::split_documents
+======================================================================
 # Corry Vale
-## Getting there
-There is no public transport into the valley beyond a school bus
-that will carry passengers if there is room. Driving from Brightwater
-takes 35 minutes on a good road as far as the valley mouth and then
-20 more on a poor one. Cycling in is a serious undertaking; the road
-climbs 400 metres in the first four miles.
-```
+## Where to stay
+Perhaps thirty beds in the entire valley, spread across two pubs and a handful of farmhouse rooms. In summer these are booked months ahead. Camping is permitted on two marked fields and nowhere else.
 
-### Chunk 3
-
-**Source:** `guide_kestrelford.md`
-
-**Produced by:** `chunker.py::split_documents`
-
-```text
-# Kestrelford
-## Getting there
-No railway station; the line was closed in 1963 and the trackbed
-is now a walking route. Buses run from Brightwater roughly hourly
-on weekdays, every two hours on Saturdays, and not at all on
-Sundays. Driving takes 55 minutes and the last eight are on a
-single-track road with passing places.
-```
-
-### Chunk 4
-
-**Source:** `guide_givens_mill.md`
-
-**Produced by:** `chunker.py::split_documents`
-
-```text
+======================================================================
+Chunk 3  |  source: guide_givens_mill.md#2  |  produced by: chunker.py::split_documents
+======================================================================
 # Givens Mill
-## Getting there
-No station and no bus on Sundays; four buses a day from Brightwater
-on weekdays, taking 30 minutes. Driving is 20 minutes. The village
-car park holds about forty cars and is full by 11am on summer
-Saturdays.
-```
+## Getting around
+Everything is on one street along the river. The mill is at one end and the church at the other, eight minutes apart. The riverside path continues in both directions for as far as you want to walk.
 
-### Chunk 5
+======================================================================
+Chunk 4  |  source: guide_kestrelford.md#4  |  produced by: chunker.py::split_documents
+======================================================================
+# Kestrelford
+## What to see
+The market square on a Saturday morning is the main event and has run continuously since the 1400s. The parish church has a 13th-century tower you can climb for £2. The old trackbed walk runs six miles to the next village along an easy gradient and is the best half-day here.
 
-**Source:** `guide_halden_bay.md`
+======================================================================
+Chunk 5  |  source: guide_pellew_sands.md#6  |  produced by: chunker.py::split_documents
+======================================================================
+# Pellew Sands
+## When to go
+June and September for the beach without the crowds. July and August are busy and the town is at its most itself, for better and worse. Winter is bleak, largely closed, and has a following among people who like that sort of thing.
 
-**Produced by:** `chunker.py::split_documents`
-
-```text
-# Halden Bay
-## Getting there
-The coast road is the only approach and it is slow — 40 minutes
-for 22 miles, with the last stretch cut into the cliff. Buses run
-four times a day. Parking in the town itself is limited to two
-small lots that fill by 10am on summer weekends; the overflow lot
-is a 12-minute walk up a hill.
-```
+For each one, ask: could someone answer a question using only this,
+without reading what came before or after?
 
 ### Chunk Quality Observations
 
