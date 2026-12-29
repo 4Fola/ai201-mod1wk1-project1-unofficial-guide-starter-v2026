@@ -55,7 +55,11 @@ in at least 4 of 5 tries.
 
 ---
 
-## 4. Something about your chunks
+## 4. Something about your chunks: Measure whether the chunks preserve meaningful, complete information from the city guides.
+
+When I ask a question, the returned response/answer provide a logical and complete sentence
+that are relevant to the questions that I asked, although it may not always be a correct 
+specific answer.
 
 <!-- YOU WRITE THIS ONE.
 
@@ -72,12 +76,56 @@ in at least 4 of 5 tries.
 
 
 **Why this target:**
-
+<!-- A complete sentence that's logical and relevant to the questions that I asked, lets
+     me know that it isn't making up responses or providing responses based on keyword alone.
+ -->
 
 
 ---
 
-## 5. Your choice
+## 4X. Chunk completeness (proposed measurable wording)
+
+At least 4 of 5 sampled chunks from `city_guides` must contain a complete,
+understandable thought, with no sentence cut off at either boundary. Inspect
+five chunks printed after indexing in Milestone 3.
+
+<!-- Original student wording retained for review:
+## 4. Something about your chunks: Measure whether the chunks preserve meaningful, complete information from the city guides.
+
+When I ask a question, the returned response/answer provide a logical and complete sentence
+that are relevant to the questions that I asked, although it may not always be a correct 
+specific answer.
+-->
+
+<!-- YOU WRITE THIS ONE.
+
+     How would you know if your chunks were the right size? Name something
+     countable or observable.
+
+     Examples of the right shape — don't copy these, they should come from
+     what you actually saw in Milestone 3:
+       - "At least 4 of 5 sampled chunks read as a complete thought, with no
+          sentence cut in half at either end."
+       - "No chunk is shorter than 200 characters, since anything below that
+          in my corpus turned out to be a heading with no content under it." -->
+
+
+
+**Why this target:** The city guides have labeled sections; four of five complete chunks is a demanding but achievable target for section-aware chunking.
+<!-- A complete sentence that's logical and relevant to the questions that I asked, lets
+     me know that it isn't making up responses or providing responses based on keyword alone.
+ -->
+
+
+---
+
+## 5. Your choice: Measure whether answers accurately reflect retrieved documents without introducing unsupported claims.
+
+When I ask a complex question that cuts across multiple domains, how long does it take 
+to get a response, is the response relevant and does it answer all the questions that I asked.
+How about the question that it cannot answer, does it address it specifically and let me know?
+or does it gloss over it by not making any referencing to it at all by just answering the one
+it knows the response to?
 
 <!-- YOU WRITE THIS ONE TOO.
 
@@ -91,6 +139,45 @@ in at least 4 of 5 tries.
 
 **Why this target:**
 
+<!-- I choose this because I want to know it's capability and thought process as well as
+     how it justifies its own answer and take responsbility or honesty.
+     -->
+
+
+---
+
+## 5X. Answer accuracy and completeness (proposed measurable wording)
+
+For at least 4 of the 5 in-corpus questions in `questions.py`, the answer must
+correctly state the documented fact, cite its supporting source, and contain no
+unsupported factual claim. If a question has multiple parts, the answer must
+address each part or explicitly state which part the documents cannot answer.
+
+<!-- Original student wording retained for review:
+## 5. Your choice: Measure whether answers accurately reflect retrieved documents without introducing unsupported claims.
+
+When I ask a complex question that cuts across multiple domains, how long does it take 
+to get a response, is the response relevant and does it answer all the questions that I asked.
+How about the question that it cannot answer, does it address it specifically and let me know?
+or does it gloss over it by not making any referencing to it at all by just answering the one
+it knows the response to?
+-->
+
+<!-- YOU WRITE THIS ONE TOO.
+
+     Pick something you actually care about getting right. It could be about
+     speed, about refusals, about a particular kind of question your corpus
+     handles badly, about source attribution being correct rather than merely
+     present — anything, as long as it names a number or an observable
+     outcome. -->
+
+
+
+**Why this target:** Four of five demands factual correctness rather than keyword overlap; unsupported parts of multi-part questions must be acknowledged.
+
+<!-- I choose this because I want to know it's capability and thought process as well as
+     how it justifies its own answer and take responsbility or honesty.
+     -->
 
 
 ---

@@ -21,13 +21,14 @@ Swap them for your own if you like. Keep five of them either way: criterion 3
 names a target of "4 of 5", and four of three is not a thing.
 """
 
+# My Questions will focus on the city_guides corpus
 QUESTIONS = [
     # {"question": "...", "expects": "..."},
-    {"question": "", "expects": ""},
-    {"question": "", "expects": ""},
-    {"question": "", "expects": ""},
-    {"question": "", "expects": ""},
-    {"question": "", "expects": ""},
+    {"question": "How often do trains run from Marchwood to Brightwater?", "expects": "40 minutes"},
+    {"question": "What time does the farm shop at the entrance to Corry Vale close?", "expects": "4pm"},
+    {"question": "How much does it cost to climb the parish church tower in Kestrelford?", "expects": "£2"},
+    {"question": "Which district of Marchwood is recommended for restaurants?", "expects": "Northgate"},
+    {"question": "How long does the walk from Givens Mill downstream to Brightwater take?", "expects": "three hours"},
 ]
 
 # Questions from a different world entirely. Your gate should refuse all five.
