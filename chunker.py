@@ -60,11 +60,14 @@ def fallback_split(
         raise ValueError("overlap has to be smaller than chunk_size")
 
     chunks: list[Chunk] = []
+
     for doc in documents:
         start = 0
         index = 0
+
         while start < len(doc.text):
             piece = doc.text[start : start + chunk_size].strip()
+
             if piece:
                 chunks.append(
                     Chunk(
@@ -75,6 +78,7 @@ def fallback_split(
                     )
                 )
                 index += 1
+
             start += chunk_size - overlap
 
     return chunks
@@ -97,14 +101,114 @@ def split_documents(documents: list[Document]) -> list[Chunk]:
       - Would splitting on paragraph breaks keep more thoughts intact than
         splitting on a character count?
     """
-    return fallback_split(documents)
+
+    # Milestone 3: Preserve Markdown section boundaries in city_guides.
+    # A section normally becomes one chunk; long sections split at sentences.
+    import re
+
+    max_size = 800
+    chunks: list[Chunk] = []
+
+    for doc in documents:
+        title = ""
+        heading = ""
+        lines: list[str] = []
+        sections: list[str] = []
+
+        def flush() -> None:
+            if lines:
+                content = "\n".join(lines).strip()
+
+                if content:
+                    sections.append(
+                        "\n".join(
+                            x for x in (title, heading, content) if x
+                        )
+                    )
+
+                lines.clear()
+
+        for raw in doc.text.splitlines():
+            line = raw.strip()
+
+            if line.startswith("# ") and not title:
+                title = line
+
+            elif line.startswith("## "):
+                flush()
+                heading = line
+
+            elif line and not line.startswith("# "):
+                lines.append(line)
+
+        flush()
+
+        index = 0
+
+        for section in sections:
+            if len(section) <= max_size:
+                pieces = [section]
+
+            else:
+                # Milestone 3: Repeat one complete sentence at a split,
+                # never a fixed character fragment.
+                # This gives contextual overlap.
+
+                prefix, _, content = section.rpartition("\n")
+
+                sentences = re.split(
+                    r"(?<=[.!?])\s+(?=[A-Z*])",
+                    content,
+                )
+
+                pieces = []
+                current = prefix
+                previous = ""
+
+                for sentence in sentences:
+                    candidate = current + "\n" + sentence
+
+                    if len(candidate) > max_size and current != prefix:
+                        pieces.append(current)
+
+                        overlap_sentence = (
+                            previous if len(previous) <= 100 else ""
+                        )
+
+                        current = prefix + (
+                            "\n" + overlap_sentence
+                            if overlap_sentence else ""
+                        )
+
+                    current += "\n" + sentence
+                    previous = sentence
+
+                if current != prefix:
+                    pieces.append(current)
+
+            for piece in pieces:
+                chunks.append(
+                    Chunk(
+                        text=piece.strip(),
+                        source=doc.source,
+                        index=index,
+                        produced_by="chunker.py::split_documents",
+                    )
+                )
+
+                index += 1
+
+    return chunks
 
 
 def describe(chunks: list[Chunk]) -> str:
     """A one-line summary, printed after indexing."""
+
     if not chunks:
         return "0 chunks"
+
     lengths = [len(c.text) for c in chunks]
+
     return (
         f"{len(chunks)} chunks, "
         f"{sum(lengths) // len(lengths)} characters on average "
