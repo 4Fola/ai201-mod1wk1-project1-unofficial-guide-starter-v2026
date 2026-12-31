@@ -27,6 +27,24 @@ pip# The Unofficial Guide
 
      Milestone 5. -->
 
+The Unofficial Guide is a retrieval-Augmented Generation
+(RAG) application built using Python, ChromaDB, and Gemini.
+
+The application uses the city_guides corpus, which contains
+14 Markdown documents covering regional destinations,
+transoration, restaurants, accessibility, accomodation,
+and practival travel information.
+
+Users can ask natural-language questions through a
+command-line interface or a responsive Flask Web interface.
+
+The application retrieves relevant document passages,
+checks their relevance using a calibrated threshold,
+and generates answers grounded in the retrieved documents.
+
+When sufficient evidence is unavailable, the applicatin
+refuses to answer rather than generating unsupported 
+information.
 ## Chunking Strategy
 
 **Chunk size:** Up to 800 characters per Markdown section.
