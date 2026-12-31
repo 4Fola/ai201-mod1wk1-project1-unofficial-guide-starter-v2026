@@ -28,12 +28,33 @@ this file stays the bare shell until then.
 """
 
 import os
+import re
 
-from flask import Flask, jsonify, request
+# Required runtime dependency: install with `pip install flask`.
+from flask import Flask, jsonify, request, render_template  # pyright: ignore[reportMissingImports]
 
 import config
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 4096  # Milestone 4: cap request size.
+
+
+@app.get("/")
+def home():
+    """Milestone 4: Serve the lightweight question interface."""
+    return render_template("index.html")
+
+def supporting_sources(answer: str, retrieved: list[str]) -> list[str]:
+    """Milestone IV: Identify retrieved filenames cited in the answer"""
+    return [
+        source
+        for source in retrieved
+        if re.search(
+            rf"(?<![\w.-]){re.escape(source)}(?![\w.-])",
+            answer,
+            flags=re.IGNORECASE,
+        )
+    ]
 
 
 @app.get("/health")
@@ -73,8 +94,13 @@ def ask():
     """
     from app import ask_pipeline
 
-    payload = request.get_json(silent=True) or {}
-    question = (payload.get("question") or "").strip()
+    # Milestone 4: Validate JSON and question before running retrieval.
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict) or not isinstance(payload.get("question"), str):
+        return jsonify({"error": "Send JSON with a text question."}), 400
+    question = payload["question"].strip()
+    if len(question) > 500:
+        return jsonify({"error": "Question must be 500 characters or fewer."}), 400
 
     if not question:
         return (
@@ -90,7 +116,14 @@ def ask():
     try:
         outcome = ask_pipeline(question, corpus=config.CORPUS)
     except Exception as exc:  # noqa: BLE001 — a reader gets this, not a traceback
-        return jsonify({"error": f"{type(exc).__name__}: {exc}"}), 500
+        return jsonify({"error": "Unable to answer right now. Check server logs."}), 500
+
+    # Milestone 4: Separate cited documents from all retrieved documents.
+    cited = (
+        supporting_sources(outcome["answer"], outcome["sources"])
+        if not outcome["refused"]
+        else []
+    )
 
     return jsonify(
         {
@@ -101,9 +134,29 @@ def ask():
             "best_distance": round(outcome["best_distance"], 4),
             "threshold": outcome["threshold"],
             "corpus": config.CORPUS,
+            "cited": cited,
+            "supporting_sources": cited,
+            "retrieved_sources": outcome["sources"],
         }
     )
 
+@app.after_request
+def security_headers(response):
+    """Milestone 4: Add browser security headers."""
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; "
+        "script-src 'self'; "
+        "style-src 'self'; "
+        "connect-src 'self'; "
+        "img-src 'self'; "
+        "object-src 'none'; "
+        "base-uri 'none'; "
+        "frame-ancestors 'none'"
+    )
+    return response
 
 def main():
     # Hosts tell you which port to listen on through PORT, and they expect you
