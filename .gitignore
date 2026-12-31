@@ -1,6 +1,7 @@
 # API keys — never commit these
 .env
 .env.example
+EVALUATION.md
 
 # Screenshots — not needed for grading
 .jpg

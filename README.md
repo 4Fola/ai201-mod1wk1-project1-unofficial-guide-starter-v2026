@@ -1,5 +1,7 @@
 pip# The Unofficial Guide
 
+**Project documentation 👉:** [Read Me](README.md) | [AI Bill of Materials(AI-BOM)](AI_BOM.md) | [Model Card](MODEL_CARD.md) | [Evaluation](EVALUATION.md) |
+
 <!-- Replace this line with your name and which corpus you picked. -->
 
 > **This file is your submission.** Fill it in as you go — most sections get
@@ -18,6 +20,9 @@ pip# The Unofficial Guide
 ---
 
 # Unit 1
+
+## Walkthrough Demo
+<img src="Unit01-walkthrough.gif" alt="Unit01-walkthrough-Demo">
 
 ## What This Does
 
@@ -45,6 +50,7 @@ and generates answers grounded in the retrieved documents.
 When sufficient evidence is unavailable, the applicatin
 refuses to answer rather than generating unsupported 
 information.
+
 ## Chunking Strategy
 
 **Chunk size:** Up to 800 characters per Markdown section.
@@ -185,8 +191,70 @@ relevance filtering, and answer grounding.
      visible. Milestone 4. -->
 
 **Question:**
+How often do trains run from Marchwood to Brightwater?
 
 **Answer:**
+Trains from Marchwood to Brightwater run every
+40 minutes until 11pm (guide_marchwood.md).
+
+**Source:**
+
+`guide_marchwood.md`
+
+**Best retrieval distance:** 0.2080
+
+**My relevance cutoff:** 0.6132
+
+The answer was generated using information retrieved
+from the city_guides corpus.
+
+The relevance gate accepted the question because
+its best retrieval distance was below the configured
+threshold.
+
+### Retrieval Calibration
+
+| Question | In corpus? | Best distance |
+|---|---|---:|
+| Marchwood train frequency | Yes | 0.2080 |
+| Corry Vale farm shop closing time | Yes | 0.3211 |
+| Kestrelford church tower admission | Yes | 0.4238 |
+| Marchwood restaurant district | Yes | 0.3015 |
+| Givens Mill walking duration | Yes | 0.2665 |
+| Capital of Mongolia | No | 0.8026 |
+| Diesel engine oil change | No | 0.8881 |
+| 1994 World Cup winner | No | 0.9753 |
+| Ibuprofen dosage | No | 0.8350 |
+| Rust programming loop | No | 0.8365 |
+
+### Relevance Threshold
+ 
+The highest in-corpus distance was 0.4238.
+ 
+The lowest out-of-scope distance was 0.8026.
+ 
+The cutoff was calculated as:
+ 
+(0.4238 + 0.8026) / 2 = 0.6132
+ 
+All ten calibration questions were correctly separated
+by this threshold.
+ 
+This result applies to the calibration questions and
+does not guarantee perfect classification of unseen
+questions.
+
+**Question II:**
+
+**Answer II:**
+
+**Question III:**
+
+**Answer III:**
+
+**Question IV:**
+
+**Answer IV:**
 
 ```
 ```
@@ -217,9 +285,31 @@ relevance filtering, and answer grounding.
 
      Milestone 5. -->
 
-**1.**
+**1. Development and implementation**
+I used Copilot, DUCK etc. to review the starter
+project, summarize the RAG architecture, and develop
+a section-aware chunking strategy for the city_guides
+corpus.
 
-**2.**
+They also assisted with the Flask Web interface verification,
+input validation validation, source attribution, and security
+improvements.
+
+I reviewed the suggested changes and tested the
+application locally.
+
+**2. Testing and evaluation**
+They were used to help develop retrieval calibration
+and augment regression-testing procedures.
+
+I executed the retrieval tests locally, collected
+the measured distances, and used those results to
+select the relevance cutoff of 0.6132.
+
+I also tested grounded answers and verified that
+unsupported questions were refused before model
+generation.
+
 
 <!-- ── Stretch features ─────────────────────────────────────────────────────
      Doing one? Say so here BEFORE you start. A feature this README never
